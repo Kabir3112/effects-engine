@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interface effects &mdash; a page you configure</title>
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<!--
+  Structure only. Every [data-text] element is filled by js/content.js from the
+  content model, and the card / fact / row lists are built from it, so the panel
+  is the single place any of this copy is edited.
+-->
+<body data-fx="surface.grain hover.cursor">
+
+<div id="fx-loader" class="fx-loader" hidden></div>
+<div id="fx-transition" class="fx-transition" hidden></div>
+
+<noscript><p class="fallback">This page builds itself with JavaScript modules. Enable JavaScript, and serve the folder over HTTP rather than opening the file directly.</p></noscript>
+<div id="filewarn" class="fallback" hidden>
+  This page loads ES modules, which browsers block on <code>file://</code>. Serve the folder over HTTP instead &mdash; for example, run <code>python -m http.server</code> inside it and open <code>http://localhost:8000</code>.
+</div>
+
+<header class="site-head">
+  <button class="brand" data-nav="home" data-text="brand" aria-label="Home"></button>
+  <nav aria-label="Primary">
+    <button data-nav="home" data-text="navHome" aria-current="page"></button>
+    <button data-nav="work" data-text="navWork"></button>
+  </nav>
+</header>
+
+<!-- ============ VIEW: HOME ============ -->
+<main id="view-home" class="view">
+  <section class="hero">
+    <div class="hero-art" aria-hidden="true">
+      <div class="bars" data-fx="scroll.parallax" data-fx-params='{"scroll.parallax":{"speed":0.22,"max":140}}'>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
+    <div class="hero-text" id="hero-text" data-cursor-native>
+      <p class="eyebrow" data-text="heroEyebrow" data-fx="scroll.reveal"></p>
+      <h1 class="display metal-text" data-text="heroName" data-fx="scroll.reveal" data-fx-params='{"scroll.reveal":{"distance":50,"duration":1300}}'></h1>
+      <p class="lede" data-text="heroLede" data-fx="scroll.reveal" data-fx-params='{"scroll.reveal":{"stagger":0}}'></p>
+    </div>
+    <!-- Configured buttons land here in document order, and move out of flow once dragged. -->
+    <div class="hero-cta" id="hero-cta"></div>
+    <div class="cue" aria-hidden="true"><i></i>Scroll</div>
+  </section>
+
+  <section class="pad statement">
+    <p data-text="statement" data-fx="scroll.split"></p>
+  </section>
+
+  <section class="pad">
+    <h2 class="title" data-text="worksTitle" data-fx="scroll.reveal"></h2>
+    <div class="cards" id="cards" data-fx="scroll.reveal" data-fx-params='{"scroll.reveal":{"children":".card","stagger":160,"distance":40}}'></div>
+  </section>
+
+  <section class="pad">
+    <ul class="facts" id="facts" data-fx="scroll.reveal" data-fx-params='{"scroll.reveal":{"children":"li","stagger":120,"distance":24}}'></ul>
+  </section>
+
+  <section class="pad cta">
+    <p class="eyebrow" data-text="ctaEyebrow" data-fx="scroll.reveal"></p>
+    <h2 data-text="ctaHead" data-fx="scroll.split" data-fx-params='{"scroll.split":{"mode":"chars"}}'></h2>
+  </section>
+  <footer><span data-text="footLeft"></span><span data-text="footRight"></span></footer>
+</main>
+
+<!-- ============ VIEW: WORK ============ -->
+<main id="view-work" class="view" hidden>
+  <header class="work-head">
+    <p class="eyebrow" data-text="workEyebrow" data-fx="scroll.reveal"></p>
+    <h1 class="display" data-text="workHead" data-fx="scroll.split" data-fx-params='{"scroll.split":{"mode":"chars"}}'></h1>
+  </header>
+  <div class="rows" id="rows" data-fx="scroll.reveal" data-fx-params='{"scroll.reveal":{"children":".row","stagger":110,"distance":30}}'></div>
+  <footer><span data-text="footLeft"></span><span data-text="workFootRight"></span></footer>
+</main>
+
+<aside class="panel is-collapsed" id="panel" aria-label="Effects Studio control panel"></aside>
+
+<script>
+  if (location.protocol === 'file:') document.getElementById('filewarn').hidden = false;
+</script>
+<script type="module" src="js/demo.js"></script>
+</body>
+</html>
